@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<div class="container my-auto">
+  <div class="row justify-content-center text-center">
+    <div class="col-md-8 py-5">
+      <h1 class="display-4 fw-bold text-success mb-3">Welcome to TrekVerse</h1>
+      <p class="lead text-secondary mb-4">
+        Your ultimate companion for managing, discovering, and booking unforgettable trekking adventures. Explore trails, track bookings, and connect with nature seamlessly.
+      </p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="/login" class="btn btn-outline-success btn-lg px-4 py-2  fw-semibold ">Login</a>
+        <a href="/signup" class="btn btn-outline-success btn-lg px-4 py-2 fw-semibold">Signup</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

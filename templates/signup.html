@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Signup - TrekVerse{% endblock %}
+
+{% block content %}
+<div class="container py-5 d-flex justify-content-center align-items-center">
+
+    <div class="card shadow-sm border-0 text-center p-5" style="max-width:500px; width:100%; border-radius:12px;">
+
+        <div class="mb-4">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Company Logo"
+                 class="img-fluid mb-2"
+                 width="65"
+                 height="65">
+
+            <h2 class="fw-bold text-success">Join TrekVerse</h2>
+            <p class="text-muted small">
+                Choose how you want to begin your journey.
+            </p>
+        </div>
+
+        <div class="d-grid gap-3 mt-4">
+
+            <a href="{{ url_for('user_signup') }}"
+               class="btn btn-success btn-lg py-3 fw-semibold">
+                🎒 Sign Up as Trekker
+            </a>
+
+            <a href="{{ url_for('guide_signup') }}"
+               class="btn btn-success btn-lg py-3 fw-semibold">
+                🕵️ Sign Up as Guide
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

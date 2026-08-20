@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard - TrekVerse{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold text-success mb-1">Staff Dashboard</h2>
+            <p class="text-muted small mb-0">
+                Welcome,
+                <strong>{{ staff_user.user_name }}</strong>
+                (ID: {{ staff_user.sno }})
+                |
+                Status:
+                <span class="badge bg-success">{{ staff_user.status }}</span>
+            </p>
+        </div>
+
+        <a href="{{ url_for('login') }}" class="btn btn-outline-danger btn-sm px-3">
+            Logout
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm border-0 p-3 mb-4" style="border-radius:12px;">
+
+        <h5 class="fw-bold mb-3">My Profile</h5>
+
+        <div class="row small">
+            <div class="col-md-4">
+                <strong>Email:</strong> {{ staff_user.email }}
+            </div>
+
+            <div class="col-md-4">
+                <strong>Phone:</strong> {{ staff_user.phone }}
+            </div>
+
+            <div class="col-md-4">
+                <strong>Date of Birth:</strong> {{ staff_user.dob }}
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="fw-bold mb-3">Assigned Treks</h4>
+
+    <div class="card shadow-sm border-0" style="border-radius:12px; overflow:hidden;">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th class="py-3 px-4">Trek Name</th>
+                        <th class="py-3">Location</th>
+                        <th class="py-3">Slots / Status</th>
+                        <th class="py-3 px-4">Participants</th>
+                        <th class="py-3 px-4 text-end">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for trek in treks %}
+
+                    <tr>
+
+                        <td class="px-4">
+                            <div class="fw-semibold">{{ trek.trek_name }}</div>
+                            <small class="text-muted">
+                                Duration: {{ trek.duration }} |
+                                Price: ₹{{ trek.price }}
+                            </small>
+                        </td>
+
+                        <td>{{ trek.location }}</td>
+
+                        <td>
+
+                            <form method="POST" action="{{ url_for('staff_dashboard') }}" class="row g-2">
+
+                                <input type="hidden" name="trek_id" value="{{ trek.id }}">
+
+                                <div class="col-7">
+                                    <input
+                                        type="text"
+                                        name="available_slots"
+                                        class="form-control form-control-sm"
+                                        value="{{ trek.available_slots }}"
+                                        placeholder="Slots"
+                                        required>
+                                </div>
+
+                                <div class="col-5">
+                                    <select name="status" class="form-select form-select-sm">
+                                        <option value="Open" {% if trek.status == 'Open' %}selected{% endif %}>Open</option>
+                                        <option value="Closed" {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option>
+                                        <option value="Completed" {% if trek.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                    </select>
+                                </div>
+
+                        </td>
+
+                        <td class="px-4">
+
+                            {% set ns = namespace(count=0) %}
+
+                            <div style="max-height:100px; overflow-y:auto;">
+                                <ul class="list-unstyled mb-0 small">
+
+                                    {% for booking in bookings %}
+
+                                        {% if booking.trek_id == trek.id %}
+                                            {% set ns.count = ns.count + 1 %}
+
+                                            <li class="border-bottom py-1">
+                                                <strong>{{ booking.user.user_name }}</strong>
+                                                ({{ booking.user.phone }})
+                                            </li>
+
+                                        {% endif %}
+
+                                    {% endfor %}
+
+                                    {% if ns.count == 0 %}
+                                        <li class="fst-italic text-muted">
+                                            No participants yet.
+                                        </li>
+                                    {% endif %}
+
+                                </ul>
+                            </div>
+
+                            <span class="badge bg-secondary mt-1">
+                                Total: {{ ns.count }} registered
+                            </span>
+
+                        </td>
+
+                        <td class="text-end px-4">
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Save Changes
+                            </button>
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            No treks currently assigned to you.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

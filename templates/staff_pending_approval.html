@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Pending Approval{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6 text-center py-5">
+
+            <h2 class="fw-bold text-success mb-3">
+                Approval Pending
+            </h2>
+
+            <p class="text-muted mb-4">
+                Your account is waiting for admin approval.
+                You can access your dashboard after your account has been approved.
+            </p>
+
+            <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-sm px-4">
+                Back to Login
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

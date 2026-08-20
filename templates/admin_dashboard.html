@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - TrekVerse{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-success">Admin Dashboard</h1>
+        <p class="text-muted">
+            Manage your platform statistics, treks, staff and users.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5 text-center">
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 py-3" style="border-radius:12px;">
+                <div class="card-body">
+                    <h6 class="text-muted fw-semibold">TOTAL TREKKERS</h6>
+                    <h2 class="fw-bold text-success">{{ total_trekkers }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 py-3" style="border-radius:12px;">
+                <div class="card-body">
+                    <h6 class="text-muted fw-semibold">TOTAL TREKS</h6>
+                    <h2 class="fw-bold text-success">{{ total_treks }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 py-3" style="border-radius:12px;">
+                <div class="card-body">
+                    <h6 class="text-muted fw-semibold">TOTAL BOOKINGS</h6>
+                    <h2 class="fw-bold text-success">{{ total_bookings }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 py-3" style="border-radius:12px;">
+                <div class="card-body">
+                    <h6 class="text-muted fw-semibold">TOTAL STAFF</h6>
+                    <h2 class="fw-bold text-success">{{ total_staff }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center p-4 h-100" style="border-radius:12px;">
+                <div class="card-body">
+                    <div class="fs-1 mb-3">🏔️</div>
+                    <h4 class="fw-bold text-success">Manage Treks</h4>
+                    <p class="text-muted small">
+                        Add, edit or remove treks, locations, pricing and schedules.
+                    </p>
+                    <a href="{{ url_for('admin_treks') }}" class="btn btn-success w-100 fw-semibold">
+                        Go to Treks
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center p-4 h-100" style="border-radius:12px;">
+                <div class="card-body">
+                    <div class="fs-1 mb-3">🧭</div>
+                    <h4 class="fw-bold text-success">Manage Staff</h4>
+                    <p class="text-muted small">
+                        Review guide applications and manage staff accounts.
+                    </p>
+                    <a href="{{ url_for('admin_staff') }}" class="btn btn-success w-100 fw-semibold">
+                        Go to Staff
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center p-4 h-100" style="border-radius:12px;">
+                <div class="card-body">
+                    <div class="fs-1 mb-3">👥</div>
+                    <h4 class="fw-bold text-success">Manage Users</h4>
+                    <p class="text-muted small">
+                        View trekkers, monitor bookings and manage user accounts.
+                    </p>
+                    <a href="{{ url_for('admin_users') }}" class="btn btn-success w-100 fw-semibold">
+                        Go to Users
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
